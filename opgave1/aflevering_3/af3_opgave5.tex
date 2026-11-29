@@ -9,22 +9,51 @@ $g(x,y) = x^2+y^2-18$.}
 the sketch of the general shape of the function $L_1$ and $M_0$, can be done by selecting a few points which satisfies the equation
 for each of the sets. In $f(x,y) = xy+14$ the level is for $f(x,y)=1$, and since there a $+14$ in it can be solved such that:
 \[f(x,y) = xy+14 \Rightarrow xy+14=1 \Rightarrow xy=-13, \qquad x\neq 0, \qquad y\neq 0\]
+\[g(x,y) = x^2+y^2-18 \Rightarrow x^2+y^2 = 18\]
+In the case of the $g(x,y)$ function, it is not stated that x or y cannot be 0,
+From the constrains, some of the more simple expressions can be shown.
 
 \begin{table}[H]
     \centering
-    \begin{tabularx}{\textwidth}{|X|X|X|}
-        \hline
-        $x$ & $y$ & $f(x,y)$ \\ \hline
-        -13  & 1   & 1 \\ \hline
-        -6.5 & 2   & 1 \\ \hline
-        -1   & 13  & 1 \\ \hline
-        1    & -13 & 1 \\ \hline
-        6.5  & -2  & 1 \\ \hline
-        13   & -1  & 1 \\ \hline
-    \end{tabularx}
-    \caption{Points belonging to the level set $L_1$.}
-    \label{tab:levelset}
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{tabularx}{\textwidth}{|X|X|X|}
+            \hline
+            $x$ & $y$ & $f(x,y)$ \\ \hline
+            -13  & 1   & 1 \\ \hline
+            -6.5 & 2   & 1 \\ \hline
+            -1   & 13  & 1 \\ \hline
+            1    & -13 & 1 \\ \hline
+            6.5  & -2  & 1 \\ \hline
+            13   & -1  & 1 \\ \hline
+        \end{tabularx}
+        \caption{Coordinates for level set $L_1$.}
+        \label{tab:levelset_L1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{tabularx}{\textwidth}{|X|X|X|}
+            \hline
+            $x$ & $y$ & $g(x,y)$ \\ \hline
+            $-3\sqrt{2}$ & 0 & 0 \\ \hline
+            -3 & 3 & 0 \\ \hline
+            0 & $3\sqrt{2}$ & 0 \\ \hline
+            $3\sqrt{2}$ & 0 & 0 \\ \hline
+            3 & -3 & 0 \\ \hline
+            0 & $-3\sqrt{2}$ & 0 \\ \hline
+        \end{tabularx}
+        \caption{Coordinates for level set $M_0$.}
+        \label{tab:levelset_M0}
+    \end{minipage}
 \end{table}
+Python has been used to plot the two functions
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{aflevering_3/ex5_1_levelset.png}
+    \caption{Plot of $L_1$ and $M_0$}
+    \label{fig:ex5_1}
+\end{figure}
 %B
 Since $f$ and $g$ are functions with continuous first-order partial derivatives, this can solved using lagrange multipliers.
 Since we're trying to find the minimum and maximum of a function, it is no longer possible to choose any combination of x and y,
@@ -49,7 +78,10 @@ Starting with the gradients:
 \begin{bmatrix}
     2x\\2y
 \end{bmatrix}\]
-Yielding two equations and the $g(x,y)$ function with the constraint
+This also means that $\nabla g(x,y) \neq 0$, due to $\nabla g(x,y) = \begin{bmatrix}2x\\2y\end{bmatrix}$. 
+This can only happen in (0,0), however that point does not satisfy the constaint for $x^2+y^2 = 18$
+
+This leads to two equations and the $g(x,y)$ function with the constraint:
 \[
 \begin{cases}
     y = \lambda \ 2x\\
@@ -73,14 +105,14 @@ Yielding two equations and the $g(x,y)$ function with the constraint
     x^2+y^2=18
 \end{cases}
 \]
-\[
+\[\Rightarrow
 \begin{cases}
     y^2 = x^2\\
     x^2+y^2=18
 \end{cases}
 \Rightarrow
 \begin{cases}
-    y^2 = \pm \sqrt{x}\\
+    y^2 = \pm x\\
     2x^2 = 18
 \end{cases}
 \Rightarrow
@@ -89,6 +121,7 @@ Yielding two equations and the $g(x,y)$ function with the constraint
     \end{bmatrix}
 \]
 Since it has been shown that $y^2=x^2 \Rightarrow y = \begin{bmatrix}3\\-3\end{bmatrix}$
+
 Maximum and minimums is then determined by putting those x and y values into $f(x,y)$
 \[f(x,y) \Rightarrow 
 \begin{cases}
@@ -98,3 +131,10 @@ Maximum and minimums is then determined by putting those x and y values into $f(
     f(-3,-3) = 23
 \end{cases}\]
 \[\]
+And graphed, the minima and maxima can be shown.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{aflevering_3/ex5_2_minmaxpoints.png}
+    \caption{The maximum and minimum points are tangent to the constraint circle}
+    \label{fig:5_2minmax}
+\end{figure}
