@@ -24,7 +24,7 @@ Given:
 \end{pmatrix} 
 =
 \begin{pmatrix}
-e^{xy}-2x\\
+xe^{xy}-2x\\
 y-ye^{xy}\\
 2z-z
 \end{pmatrix} 
@@ -35,17 +35,18 @@ y(1-e^{xy})\\
 z
 \end{pmatrix}
 \]
-Since there is local rotation, as in the curl is $\neq0$ , no function $\phi$
-exists on $\mathbb{R}^2$.\\
+Since there is local rotation, as in the curl is $\neq0$, the field is therefore not conservative
+, which means that no function $\phi$ exists on $\mathbb{R}^3$.\\
+
 Next it is possible to evaluate the integral $S$ using stokes theorem,
 which states that a line closed integral on this form can be expressed as a 
 double integal of the curl. The addition of the factor $n$, the normal
 vector to the surface of the circle (or disk), which is perpendicular to its 
 surface. And because we're oriented closewise, and viewed downwards (from above), that
 normal vector becomes $n=(0,0,-1)$
-\[S=\oint_C F \cdot dr = \iint_s (\nabla \times \mathbf{F}) \  n \ dS\]
+\[S=\oint_C F \cdot dr = \iint_S (\nabla \times \mathbf{F}) \cdot  n \ dS\]
 Evaluation of the integrant:
-\[(\nabla \times \mathbf{F}) n = 
+\[(\nabla \times \mathbf{F}) \cdot n = 
 \begin{pmatrix}
 x(e^{xy}-2)\\
 y(1-e^{xy})\\
@@ -59,9 +60,12 @@ z
 \end{pmatrix}
 = x(e^{xy}-2)(0) + y(1-e^{xy})(0) + z(-1) 
 =-5 \]
-In this case, the integration is around of a circle, this makes the bounds: 
-\[r^2 = 1,\qquad 0\le r \le1, \qquad 0\le \theta \le 2\pi\]
-So outer integral sums every angle $\theta$ for every $r$, leading to:
+In this case, the integration is over the disk, which is enclosed by the circle. This makes the bounds: 
+\[0\le r \le1, \qquad 0\le \theta \le 2\pi\]
+The coordinates is also transformed into polar form:
+\[x = r \ cos(\theta), \qquad y = r \ sin(\theta),\qquad z = 5 \]
+This also changes $dS$ into $r \ d\theta \ dr$. The inner integral then sums all angles $\theta$
+for the radius $r$ and the outer integral sums every change in radius along the disk.
 \[\int_{0}^{1}\int_{0}^{2\pi}-5r \ d\theta \ dr \Rightarrow -5r \int_{0}^{1}\int_{0}^{2\pi} \ d\theta \ dr\] 
 Inner integral:
 \[-5r\int_{0}^{2\pi} \ d\theta = \left[-5r \ \theta\right]_0^{2\pi} = -10\pi r\]
