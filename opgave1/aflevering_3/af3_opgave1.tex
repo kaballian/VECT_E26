@@ -70,7 +70,7 @@ not a zero vector, then they are not parallel.
 
 To solve this, it is required to build a distance function with two inputs.
 This distance function consists of a vector that points from one vector to the other, 
-then finding the distance, then squaring it.
+then finding the distance, then minimizing the squared error.
 
 \[d(t,s) = l(t) - m(s) = 
 \begin{pmatrix}
@@ -83,32 +83,23 @@ The squared distance is then:
 \[d(t,s) = |l(t) - m(s)|^2\]
 \[\Downarrow\]
 \[d(t,s) = (2t+s)^2 + (-2+4t-2s)^2 + (2+3t-4s)^2\]
-To find a minimum, the goal is to find a minimum, where small changes in either t or s, is zero, such that:
+% The solution is to find a minimum, where small changes in either t or s, is zero, such that:
+To find the minimum of the squared distance function, a stationary point is 
+is found by setting the parial derivatives equal to zero.
 \[
 \frac{\partial d(t,s)}{\partial t} = 0, \qquad
 \frac{\partial d(t,s)}{\partial s} = 0
 \]
-The distance expression, can then be partial differentiated to seek this minimum.
+The partial derivative is then derived as:
 % This requires the chain rule: $(g(x))^2 = 2\left(g(x)\right)g'(x)$.
 \[
-\frac{\partial d(t,s)}{\partial t} 
-\begin{pmatrix}
-    (2t+s)^2 \\
-    (-2+4t-2s)^2 \\
-    (2+3t-4s)^2
-\end{pmatrix}
-= 
-\begin{pmatrix}
-    2(2t+s)(2)\\
-    2\left((-2)+4t-2s\right)(4)\\
-    2(2+3t-4s)(3)
-\end{pmatrix}
+\frac{\partial d(t,s)}{\partial t} = \frac{\partial}{\partial t} \left[
+    (2t+s)^2 + (-2+4t-2s)^2 + (2+3t-4s)^2 \right]\]
+\[
+\Rightarrow 
+    2(2t+s)(2) + 2\left((-2)+4t-2s\right)(4) + 2(2+3t-4s)(3)
 \Rightarrow
-\begin{pmatrix}
-    8t+4s\\
-    32t-16s-16\\
-    18t-24s+12
-\end{pmatrix}
+    8t+4s + 32t-16s-16 + 18t-24s+12
 \]
 This expression is then summed together
 \[
@@ -117,34 +108,23 @@ This expression is then summed together
 \]
 The same is done for the partial derivative of d with respect to s.
 \[
-\frac{\partial d(t,s)}{\partial s} 
-\begin{pmatrix}
-    (2t+s)^2 \\
-    (-2+4t-2s)^2 \\
-    (2+3t-4s)^2
-\end{pmatrix}
-= 
-\begin{pmatrix}
-    2(2t+s)(1)\\
-    2\left((-2)+4t-2s\right)(-2)\\
-    2(2+3t-4s)(-4)
-\end{pmatrix}
+\frac{\partial d(t,s)}{\partial s} = \frac{\partial}{\partial s} \left[
+    (2t+s)^2 + (-2+4t-2s)^2 + (2+3t-4s)^2 \right]\]
+\[
 \Rightarrow
-\begin{pmatrix}
-    4t+2s\\
-    -16t+8s+8\\
-    -24t+32s-16
-\end{pmatrix}
+    2(2t+s)(1) + 2\left((-2)+4t-2s\right)(-2) + 2(2+3t-4s)(-4)
+\Rightarrow
+    4t+2s -16t+8s+8 -24t+32s-16
 \]
 Summed together:
 \[
 \frac{\partial d(t,s)}{\partial s} =
 -36t+42s-8
 \]
-Earlier it was stated the intention is to find the place where the
-gradient of the partials is equal to zero, thus, these two equations can
-be set equal to zero and placed as a system of two equations with
-two unknown, to solve for t and s.
+As previously stated, the intention is to find the place where the gradients
+of the squared distance is equal to zero. Therefore these two functions can be
+set equal to zero, yielding a system of two equations with two unknowns, 
+that can be soled for t snd s.
 \[
 \begin{cases}
     58t-36s=4 \\
@@ -159,7 +139,11 @@ and substitute that into the other yielding:
     s = \frac{8}{15}
 \end{cases}
 \]
-These value are substituted into the expression for the squared
+These values are substituted into the expression for the squared
 distance function, and then taken the square root of that expression
+\[\sqrt{d\left(\frac{2}{5},\frac{8}{15}\right)} = \sqrt{
+\left(2\left(\frac{2}{5}\right)+\left(\frac{8}{15}\right)\right)^2 + 
+\left(-2+4\left(\frac{2}{5}\right)-2\left(\frac{8}{15}\right)\right)^2 + 
+\left(2+3\left(\frac{2}{5}\right)-4\left(\frac{8}{15}\right)\right)^2}\]  
 to yield the minimum distance, using a CAS tool:
 \[\sqrt{d(t,s)} = \sqrt{d\left(\frac{2}{5}, \frac{8}{15}\right)} \approx 2.251 \]
